@@ -18,6 +18,7 @@ public class PhoneBookTest {
     @DisplayName("Первое добавление контакта возвращает 1")
     void shouldReturn1WhenFirstContactAdded() {
         int result = phoneBook.add("Иван", "123456");
+
         assertEquals(1, result);
     }
 
@@ -25,7 +26,9 @@ public class PhoneBookTest {
     @DisplayName("Второй добавленный контакт увеличивает количество до 2")
     void shouldReturn2WhenSecondContactAdded() {
         phoneBook.add("Иван", "123456");
+
         int result = phoneBook.add("Мария", "789012");
+
         assertEquals(2, result);
     }
 
@@ -34,7 +37,9 @@ public class PhoneBookTest {
     void shouldReturn3WhenThirdContactAdded() {
         phoneBook.add("Иван", "123456");
         phoneBook.add("Мария", "789012");
+
         int result = phoneBook.add("Петр", "345678");
+
         assertEquals(3, result);
     }
 
@@ -57,5 +62,26 @@ public class PhoneBookTest {
         String result = phoneBook.findByNumber("789012");
 
         assertEquals("Мария", result);
+    }
+
+    @Test
+    @DisplayName("findByName: возвращает номер, если имя существует")
+    void shouldReturnNumberWhenNameExists() {
+        phoneBook.add("Иван", "123456");
+
+        String result = phoneBook.findByName("Иван");
+
+        assertEquals("123456", result);
+    }
+
+    @Test
+    @DisplayName("findByName: находит правильный номер среди нескольких контактов")
+    void shouldFindCorrectNumberWhenSeveralContactsExist() {
+        phoneBook.add("Иван", "123456");
+        phoneBook.add("Мария", "789012");
+
+        String result = phoneBook.findByName("Мария");
+
+        assertEquals("789012", result);
     }
 }
