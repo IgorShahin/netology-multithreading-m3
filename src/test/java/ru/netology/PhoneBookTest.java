@@ -5,6 +5,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 
 public class PhoneBookTest {
     private PhoneBook phoneBook;
@@ -36,5 +37,26 @@ public class PhoneBookTest {
         phoneBook.add("Мария", "789012");
         int result = phoneBook.add("Петр", "345678");
         assertEquals(3, result);
+    }
+
+    @Test
+    @DisplayName("findByNumber: возвращает имя, если номер существует")
+    void shouldReturnNameWhenNumberExists() {
+        phoneBook.add("Иван", "123456");
+
+        String result = phoneBook.findByNumber("123456");
+
+        assertEquals("Иван", result);
+    }
+
+    @Test
+    @DisplayName("findByNumber: находит правильный контакт среди нескольких")
+    void shouldFindCorrectContactWhenSeveralContactsExist() {
+        phoneBook.add("Иван", "123456");
+        phoneBook.add("Мария", "789012");
+
+        String result = phoneBook.findByNumber("789012");
+
+        assertEquals("Мария", result);
     }
 }
